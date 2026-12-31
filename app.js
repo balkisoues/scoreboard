@@ -28,6 +28,7 @@ function points(game, raw, all) {
   if (game == "connections") return raw;
   if (game == "maptap" || game == "huedle") return raw / 10;
   if (game == "krillion") return Math.min(100, raw / 5);
+  if (game == "flagfusion") return raw * 20;
   const best = Math.max(...all);
   return best ? 100 * raw / best : 0;
 }
@@ -140,6 +141,7 @@ $("addPaste").onclick = () => {
     const solved = grid.filter(c => new Set(c).size == 1).length;
     if (grid.length) return save("connections", solved == 4 ? Math.max(0, 100 - 20 * (grid.length - 4)) : solved * 10);
   }
+  if (/Flag Fusion/i.test(t) && (m = t.match(/Solved with (\d)\/5/i))) return save("flagfusion", +m[1]);
   say("Couldn’t read that result. Type the score instead.");
 };
 pick("wordle");
