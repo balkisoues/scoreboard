@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily scoreboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body><main>
+<header><h1>Daily scoreboard</h1><p id="date"></p></header>
+<p id="winner" hidden></p>
+<section class="me"><input id="name" placeholder="Your name" maxlength="20" aria-label="Your name"><input id="pin" type="password" placeholder="PIN (4+ characters)" aria-label="PIN"></section>
+<h2>Today’s games</h2><div id="games"></div>
+<form id="add"><select id="game" aria-label="Game"></select><input id="num" type="number" min="0" step="any" aria-label="Score"><button>Save score</button></form>
+<details><summary>Paste a result instead (Wordle, Connections, MapTap)</summary><textarea id="paste" aria-label="Share text"></textarea><button id="addPaste">Save pasted result</button></details>
+<p id="msg" role="status"></p>
+<h2>Leaderboard</h2><nav id="tabs"></nav>
+<div class="scroll"><table id="board"></table></div><p id="note"></p>
+</main><script src="config.js"></script><script src="app.js"></script></body></html>

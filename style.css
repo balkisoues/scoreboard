@@ -1,0 +1,22 @@
+:root{--bg:#eef1fb;--card:#fff;--ink:#1b1f3b;--line:#d5daee;--accent:#4338ca;--gold:#ffd54a;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#11132a;--card:#1c1f3d;--ink:#eceeff;--line:#343863;--accent:#7c74f5;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;padding:24px 16px;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:900px;margin:auto}
+h1,h2{font-family:"Bricolage Grotesque",sans-serif;line-height:1.1}
+h1{font-size:clamp(2.2rem,9vw,4rem);margin:0}h2{margin:32px 0 12px}header p{margin:4px 0 16px}
+#winner{background:var(--gold);color:#1b1f3b;border-radius:16px;padding:18px;font:800 1.4rem "Bricolage Grotesque",sans-serif}
+input,select,textarea,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 14px;min-width:0}
+button{cursor:pointer;font-weight:600}
+.me,#add{display:flex;flex-wrap:wrap;gap:8px}.me input,#add input{flex:1}
+#add button,#addPaste,[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+#games{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.card{background:var(--card);border-radius:12px;border-top:6px solid var(--c);padding:10px 14px;cursor:pointer}
+.card b{display:block}.card a{color:inherit;font-size:.9rem}.card.picked{outline:3px solid var(--accent)}
+details{margin-top:12px}textarea{display:block;width:100%;min-height:90px;margin:8px 0}
+nav{display:flex;gap:8px;margin-bottom:10px}
+.scroll{overflow-x:auto;background:var(--card);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:nth-child(2),td:nth-child(2){text-align:left}th{cursor:pointer;font-size:.85rem}
+td:last-child{font-weight:800}tr.first td{background:var(--gold);color:#1b1f3b}
