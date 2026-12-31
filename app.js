@@ -84,9 +84,15 @@ function render() {
   }
   for (const b of $("tabs").children) b.setAttribute("aria-pressed", b.textContent == view);
 }
+
+
 function pick(game) {
   $("game").value = game;
   $("num").placeholder = G[game][1];
+  const paste = game == "connections";
+  $("num").hidden = paste;
+  $("add").querySelector("button").hidden = paste;
+  document.querySelector("details").open = paste;
   for (const c of $("games").children) c.classList.toggle("picked", c.dataset.game == game);
 }
 for (const [key, [title, , url, color]] of Object.entries(G)) {
