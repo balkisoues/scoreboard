@@ -6,6 +6,7 @@ const G = {
   huedle: ["Huedle", "Score out of 1000", "https://www.huedle.uk", "#f97316"],
   farflung: ["Farflung", "Distance", "https://farflung.game", "#14b8a6"],
   krillion: ["Krillion", "Score out of 700", "https://krillion.io", "#ec4899"],
+  flagfusion: ["Flag Fusion", "Lives left (0 = failed)", "https://flagfusion.io", "#1d4ed8"],
 };
 const $ = id => document.getElementById(id);
 const say = t => $("msg").textContent = t;
