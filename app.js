@@ -73,6 +73,10 @@ function render() {
     const tr = line([i + 1, r.name, ...Object.keys(G).map(g => r[g] == null ? "" : Math.round(r[g])), Math.round(r.total)], "td");
     if (!i && sortCol == "total") tr.className = "first";
   });
+    const img = new Image(32, 32);
+    img.src = `https://api.dicebear.com/9.x/fun-emoji/svg?seed=${encodeURIComponent(r.name.toLowerCase())}`;
+    img.alt = "";
+    tr.children[1].prepend(img);
   $("note").textContent = !list.length ? "No results yet." : view == "Week" ? "Best 5 of the last 7 days count." : "";
 
   const top = Object.entries(dayScores(dayStr(1))).map(([n, s]) => [n, sum(s)]).sort((a, b) => b[1] - a[1])[0];
